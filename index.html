@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow Strike: Zombie Survival</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <h1 class="game-title">SHADOW STRIKE</h1>
+            <h2 class="game-subtitle">ZOMBIE SURVIVAL</h2>
+            <div class="loading-bar-container">
+                <div class="loading-bar" id="loading-bar"></div>
+            </div>
+            <p class="loading-text" id="loading-text">Loading assets...</p>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="main-menu" style="display:none;">
+        <div class="menu-content">
+            <h1 class="menu-title">SHADOW STRIKE</h1>
+            <h2 class="menu-subtitle">ZOMBIE SURVIVAL</h2>
+            <div class="menu-buttons">
+                <button class="menu-btn" id="btn-campaign">CAMPAIGN</button>
+                <button class="menu-btn" id="btn-survival">SURVIVAL MODE</button>
+                <button class="menu-btn" id="btn-settings">SETTINGS</button>
+            </div>
+            <div class="controls-info">
+                <h3>CONTROLS</h3>
+                <p>WASD - Move | SHIFT - Sprint | CTRL - Crouch</p>
+                <p>Mouse - Aim | Right Click - Scope | Left Click - Fire</p>
+                <p>R - Reload | Q - Hold Breath | E - Interact</p>
+                <p>1/2 - Switch Weapon | ESC - Pause</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div id="settings-panel" style="display:none;">
+        <div class="settings-content">
+            <h2>SETTINGS</h2>
+            <div class="setting-row">
+                <label>Mouse Sensitivity</label>
+                <input type="range" id="sensitivity" min="1" max="20" value="5">
+                <span id="sens-value">5</span>
+            </div>
+            <div class="setting-row">
+                <label>Master Volume</label>
+                <input type="range" id="volume" min="0" max="100" value="70">
+                <span id="vol-value">70</span>
+            </div>
+            <div class="setting-row">
+                <label>Graphics Quality</label>
+                <select id="quality">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                    <option value="ultra">Ultra</option>
+                </select>
+            </div>
+            <div class="setting-row">
+                <label>Field of View</label>
+                <input type="range" id="fov" min="60" max="120" value="75">
+                <span id="fov-value">75</span>
+            </div>
+            <button class="menu-btn" id="btn-back-settings">BACK</button>
+        </div>
+    </div>
+
+    <!-- Mission Briefing -->
+    <div id="mission-briefing" style="display:none;">
+        <div class="briefing-content">
+            <h2>MISSION BRIEFING</h2>
+            <div class="mission-details">
+                <h3 id="mission-title">OPERATION SILENT STORM</h3>
+                <p id="mission-desc">Infiltrate the enemy compound and eliminate high-value targets. 
+                Maintain stealth to avoid reinforcements. Watch for patrol patterns and time your shots carefully.</p>
+                <div class="mission-objectives">
+                    <h4>OBJECTIVES:</h4>
+                    <ul id="mission-objectives-list">
+                        <li>Eliminate all enemy combatants</li>
+                        <li>Maintain tactical advantage</li>
+                        <li>Survive the mission</li>
+                    </ul>
+                </div>
+            </div>
+            <button class="menu-btn" id="btn-start-mission">DEPLOY</button>
+        </div>
+    </div>
+
+    <!-- Game HUD -->
+    <div id="game-hud" style="display:none;">
+        <!-- Crosshair -->
+        <div id="crosshair">
+            <div class="cross-line cross-top"></div>
+            <div class="cross-line cross-right"></div>
+            <div class="cross-line cross-bottom"></div>
+            <div class="cross-line cross-left"></div>
+            <div class="cross-dot"></div>
+        </div>
+
+        <!-- Scope Overlay -->
+        <div id="scope-overlay" style="display:none;">
+            <div class="scope-circle">
+                <div class="scope-crosshair-h"></div>
+                <div class="scope-crosshair-v"></div>
+                <div class="scope-mil-dot md-1"></div>
+                <div class="scope-mil-dot md-2"></div>
+                <div class="scope-mil-dot md-3"></div>
+                <div class="scope-mil-dot md-4"></div>
+                <div class="scope-mil-dot md-5"></div>
+                <div class="scope-mil-dot md-6"></div>
+                <div class="scope-range">
+                    <span id="scope-distance">0</span>m
+                </div>
+                <div class="scope-wind">
+                    WIND: <span id="scope-wind-speed">0</span> m/s
+                    <span id="scope-wind-dir">→</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health bar -->
+        <div id="health-container">
+            <div class="stat-icon health-icon">+</div>
+            <div class="stat-bar">
+                <div class="stat-bar-fill" id="health-bar"></div>
+            </div>
+            <span class="stat-value" id="health-value">100</span>
+        </div>
+
+        <!-- Stamina bar -->
+        <div id="stamina-container">
+            <div class="stat-icon stamina-icon">⚡</div>
+            <div class="stat-bar stamina-bar-bg">
+                <div class="stat-bar-fill stamina-fill" id="stamina-bar"></div>
+            </div>
+        </div>
+
+        <!-- Breath indicator -->
+        <div id="breath-container" style="display:none;">
+            <div class="breath-circle">
+                <svg viewBox="0 0 100 100">
+                    <circle class="breath-bg" cx="50" cy="50" r="45"/>
+                    <circle class="breath-fill" id="breath-circle" cx="50" cy="50" r="45"/>
+                </svg>
+                <span class="breath-text">HOLD</span>
+            </div>
+        </div>
+
+        <!-- Ammo display -->
+        <div id="ammo-container">
+            <div class="ammo-display">
+                <div class="weapon-name" id="weapon-name">M24 SWS</div>
+                <div class="ammo-count">
+                    <span class="ammo-current" id="ammo-current">5</span>
+                    <span class="ammo-separator">/</span>
+                    <span class="ammo-reserve" id="ammo-reserve">25</span>
+                </div>
+                <div class="fire-mode" id="fire-mode">BOLT ACTION</div>
+            </div>
+        </div>
+
+        <!-- Kill feed -->
+        <div id="kill-feed"></div>
+
+        <!-- Score display -->
+        <div id="score-display">
+            <div class="score-wave">WAVE: <span id="wave-count">0</span></div>
+            <div class="score-kills">ZOMBIE KILLS: <span id="zombie-count">0</span></div>
+            <div class="score-headshots">HEADSHOTS: <span id="headshot-count">0</span></div>
+            <div class="score-points">SCORE: <span id="score-value">0</span></div>
+        </div>
+
+        <!-- Currency display -->
+        <div id="currency-display">
+            <span class="currency-icon">$</span>
+            <span id="currency-value">$0</span>
+        </div>
+
+        <!-- Combo meter -->
+        <div id="combo-container" style="display:none;">
+            <div class="combo-header">
+                <span class="combo-label">COMBO</span>
+                <span id="combo-count">0</span>
+                <span id="combo-multiplier">1x</span>
+            </div>
+            <div class="combo-bar">
+                <div class="combo-fill" id="combo-fill"></div>
+            </div>
+        </div>
+
+        <!-- Power-up indicators -->
+        <div id="powerup-indicators"></div>
+
+        <!-- Shop hint -->
+        <div id="shop-hint" style="display:none;"></div>
+
+        <!-- Hit marker -->
+        <div id="hit-marker" style="display:none;">
+            <div class="hit-line hit-tl"></div>
+            <div class="hit-line hit-tr"></div>
+            <div class="hit-line hit-bl"></div>
+            <div class="hit-line hit-br"></div>
+        </div>
+
+        <!-- Damage overlay -->
+        <div id="damage-overlay"></div>
+
+        <!-- Compass -->
+        <div id="compass">
+            <div class="compass-strip" id="compass-strip">
+                <span>N</span><span>·</span><span>·</span><span>NE</span>
+                <span>·</span><span>·</span><span>E</span><span>·</span>
+                <span>·</span><span>SE</span><span>·</span><span>·</span>
+                <span>S</span><span>·</span><span>·</span><span>SW</span>
+                <span>·</span><span>·</span><span>W</span><span>·</span>
+                <span>·</span><span>NW</span><span>·</span><span>·</span>
+            </div>
+            <div class="compass-marker">▼</div>
+        </div>
+
+        <!-- Minimap -->
+        <div id="minimap">
+            <canvas id="minimap-canvas" width="180" height="180"></canvas>
+            <div class="minimap-player"></div>
+        </div>
+
+        <!-- Notification area -->
+        <div id="notification-area"></div>
+
+        <!-- Reload indicator -->
+        <div id="reload-indicator" style="display:none;">
+            <div class="reload-circle">
+                <svg viewBox="0 0 100 100">
+                    <circle class="reload-bg" cx="50" cy="50" r="45"/>
+                    <circle class="reload-fill" id="reload-circle" cx="50" cy="50" r="45"/>
+                </svg>
+                <span class="reload-text">RELOADING</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pause Menu -->
+    <div id="pause-menu" style="display:none;">
+        <div class="pause-content">
+            <h2>PAUSED</h2>
+            <button class="menu-btn" id="btn-resume">RESUME</button>
+            <button class="menu-btn" id="btn-restart">RESTART</button>
+            <button class="menu-btn" id="btn-quit">QUIT TO MENU</button>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="game-over" style="display:none;">
+        <div class="gameover-content">
+            <h2 id="gameover-title">OVERRUN</h2>
+            <div class="gameover-stats">
+                <div class="stat-row"><span>Waves Survived:</span><span id="go-wave">0</span></div>
+                <div class="stat-row"><span>Zombie Kills:</span><span id="go-kills">0</span></div>
+                <div class="stat-row"><span>Headshots:</span><span id="go-headshots">0</span></div>
+                <div class="stat-row"><span>Accuracy:</span><span id="go-accuracy">0%</span></div>
+                <div class="stat-row"><span>Longest Shot:</span><span id="go-longest">0m</span></div>
+                <div class="stat-row"><span>Max Combo:</span><span id="go-combo">0</span></div>
+                <div class="stat-row"><span>Score:</span><span id="go-score">0</span></div>
+            </div>
+            <button class="menu-btn" id="btn-retry">RETRY</button>
+            <button class="menu-btn" id="btn-menu">MAIN MENU</button>
+        </div>
+    </div>
+
+    <!-- Upgrade Shop -->
+    <div id="upgrade-shop" style="display:none;">
+        <div class="shop-content">
+            <h2 class="shop-title">UPGRADE SHOP</h2>
+            <div class="shop-currency-display">FUNDS: <span id="shop-currency">$0</span></div>
+            <div id="shop-grid" class="shop-grid"></div>
+            <button class="menu-btn shop-close-btn" onclick="window.game.closeShop()">CLOSE (ESC)</button>
+        </div>
+    </div>
+
+    <!-- Wave notification -->
+    <div id="wave-notification" style="display:none;">
+        <h2 class="wave-text" id="wave-text">WAVE 1</h2>
+        <p class="wave-sub-text" id="wave-sub-text"></p>
+    </div>
+
+    <!-- Game Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/terrain.js"></script>
+    <script src="js/weapons.js"></script>
+    <script src="js/enemies.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
