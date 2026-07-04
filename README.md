@@ -381,3 +381,14 @@ Made with 💀 and JavaScript
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=27&height=100&section=footer" width="100%"/>
 
 </div>
+
+
+## Suggested GitHub Topics
+
+~~~text
+html css javascript responsive-design frontend
+~~~
+
+## License
+
+This project is available under the MIT License. See [LICENSE](LICENSE).
